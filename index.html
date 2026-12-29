@@ -16,13 +16,10 @@
 .home footer{padding:0;height:10vh;gap:0;border-color:#dbbd8033}
 .home footer button{position:relative;border:none;height:100%;color:#dce7e7;font-size:2.92vh}
 .home footer button+button:before{position:absolute;content:"";height:4.4vh;top:2.8vh;left:0;width:1px;background:#c2cdb936}
-.home header #toggle{display:grid;place-items:center;width:10vh;height:10vh;padding:0;margin-right:-2.5vh;color:#f1ca88;background:none;border:0}
-#toggle svg{width:4.4vh}.home header #toggle:hover{background:#173741}
 .instrument{position:absolute;right:1vw;width:49vw;top:14vh;height:76vh;pointer-events:none}
 .dial{transform-origin:300px 246px;animation:turn 160s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}.trace{animation:etch 1.7s ease-out;stroke-dasharray:950}.tri{animation-duration:2.3s}
 @keyframes etch{from{stroke-dashoffset:950}to{stroke-dashoffset:0}}
-#nav{position:absolute;z-index:4;top:12vh;right:4vw;padding:1vh;min-width:40vh;background:#102b34;border:1px solid #c7ab7166;box-shadow:0 2vh 8vh #0008;border-radius:1.5vh}#nav button{display:block;border:0;border-radius:.5vh;text-align:left;width:100%;padding:2vh 3vh;font-size:3vh;background:none}#nav button:hover{background:#24444a}
 header button,.outline{border:1px solid #b29b694d;color:#f2d59e}
 header b,.label{text-transform:none}.card{background:radial-gradient(circle at 50% 35%,#233d3e,#0b2730 55%);border-color:#d6b27360;transition:transform .24s}.card:hover{transform:translateY(-.7vh)}.card h3,.panel h2{color:#f8efda}.card span{border-top:1px solid #c8b78442;width:100%;padding-top:2vh}.card{color:#c9d8d8}.sheet{background:linear-gradient(135deg,#fff7e4,#f3e8cf)}.map svg{background:#0c303a}.timeline .dot{border-radius:1vh;border-color:#bea77755}.timeline .current{background:#f7cc89}
 .panel .line{color:#e0e9e8}.line i{font-size:3.5vh}
@@ -52,8 +49,12 @@ header b,.label{text-transform:none}.card{background:radial-gradient(circle at 5
 .fact{width:60vw;background:#0c303a;color:#fff3dd;border:1px solid #f3cc8388;padding:5vh;border-radius:2vh}.fact::backdrop{background:#03151ddd}.fact h2{font-size:4.7vh}
 @media(max-aspect-ratio:3/2){.storyHead b{font-size:2.3vh}.essay{font-size:1.97vw}.rail button{font-size:1.47vw}.atlasLayout aside{font-size:2vw}.actions button{padding:1.25vh 1.6vh}.location span{font-size:1.6vw}}
 @media(prefers-reduced-motion:reduce){.trail{animation:none}}
-.actions{gap:1vh}.actions button{padding:1.25vh 1.35vh}.actions .gold{min-width:0}.dialogue{width:82vw;padding:3vh 4vw}.dialogue h2{margin:1vh 0 2vh}.talks{overflow:auto;max-height:60vh}.talks div{display:grid;grid-template-columns:12% 1fr;gap:1vw;padding:2vh;border-top:1px solid #d4bc8133}.talks div:nth-child(even){background:#163f48}.talks div:nth-child(even) strong{color:#97e0dd}</style>
-<div id="app"></div><div id="portrait">Keşif Atlası için ekranı yatay çevir.</div>
+.actions{gap:1vh}.actions button{padding:1.25vh 1.35vh}.actions .gold{min-width:0}.dialogue{width:82vw;padding:3vh 4vw}.dialogue h2{margin:1vh 0 2vh}.talks{overflow:auto;max-height:60vh}.talks div{display:grid;grid-template-columns:12% 1fr;gap:1vw;padding:2vh;border-top:1px solid #d4bc8133}.talks div:nth-child(even){background:#163f48}.talks div:nth-child(even) strong{color:#97e0dd}header button.full,.home header button.full{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:1.1vh;white-space:nowrap;color:#f4d29c;border:1px solid #eac68360;border-radius:1.35vh;background:#102d36;padding:1.35vh 2.1vh;font-size:2.65vh;min-height:7vh}
+header button.full:hover{background:#204550}header .full svg,.home header .full svg{height:3.3vh;width:3.3vh}header button.full[aria-pressed=true]{border-color:#ffcf87aa;background:#173842}
+#fullHint{position:fixed;z-index:20;left:50%;bottom:18vh;transform:translateX(-50%);max-width:82vw;width:max-content;background:#133b43;color:#fff2cd;border:1px solid #efc787;border-radius:2vh;padding:2vh 3vh;text-align:center;font-size:2.9vh;box-shadow:0 1vh 4vh #0006}
+@media(max-aspect-ratio:3/2){header:not(.home header) button.full span{display:none}.storyHead{gap:1vh;padding:0 2vw}.storyHead button{padding:1.2vh 1.6vh}}
+.home header button.full,.home header button.full:hover{background:linear-gradient(110deg,#ffdfaa,#efbd77);color:#092630;font-weight:600;font-size:2.95vh;padding:1.75vh 3vh;border:0;min-height:8.4vh;gap:1.55vh}.home header button.full span{display:inline}.home header .full svg{width:3.7vh;height:3.7vh}</style>
+<div id="fullHint" hidden role="status"></div><div id="app"></div><div id="portrait">Keşif Atlası için ekranı yatay çevir.</div>
 <script>const m='https://mathshistory.st-andrews.ac.uk/',e='https://mathcs.clarku.edu/~djoyce/elements/bookI/propI'
 const refs=[
 ['MacTutor · Babylonian Pythagoras',m+'HistTopics/Babylonian_Pythagoras/'],
@@ -119,24 +120,45 @@ return `<svg class="instrument" viewBox="0 0 600 500" aria-hidden="true" fill="n
 <g stroke="#ffe0a0"><circle cx="300" cy="246" r="105" stroke-width="1.6" class="trace"/><path class="trace tri" d="M300 141L390.933 298.5H209.067Z" fill="#edc0770a" stroke-width="2.2"/><path opacity=".73" d="M209.067 298.5L345.47 219.75M390.933 298.5L254.53 219.75M300 141V298.5" stroke-dasharray="4 5"/>
 ${[[300,141],[390.933,298.5],[209.067,298.5],[300,246]].map(([a,b])=>'<g fill="#ffdc91"><circle cx="'+a+'" cy="'+b+'" r="6" filter="url(#glint)" opacity=".62"/><circle cx="'+a+'" cy="'+b+'" r="4"/></g>').join('')}</g></svg>`
 }
-function toggleNav(){let d=el('nav');d.hidden=!d.hidden;el('toggle').setAttribute('aria-expanded',String(!d.hidden))}
-function closeNav(){if(el('nav')&&!el('nav').hidden){toggleNav();return true}return false}
-document.addEventListener('click',ev=>{if(!ev.target.closest('#nav,#toggle'))closeNav()})
 </script><script>const app=document.getElementById('app')
 const icon='<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="30" cy="30" r="26"/><path d="M30 3V57M3 30H57M12 48L30 7L48 48Z"/><circle cx="30" cy="14" r="4" fill="currentColor"/></svg>'
 const drawings=['<path d="M68 76V19L144 76Z M68 19H11V76H68 M68 76V152H144V76 M68 19L125 -57L201 0L144 76" transform="translate(43 30) scale(.56)"/>','<circle cx="100" cy="50" r="44"/><path d="M56 50L78 12H122L144 50L122 88H78Z M56 50H144M100 50L122 12"/>','<path d="M25 86L69 14H175L131 86Z M69 14V86 M69 14L131 86 M25 86H175 M131 86V14"/>']
 let screen='home',historyStack=[],active=0
 function el(id){return document.getElementById(id)}
-function back(){if(closeNav())return true;if(!historyStack.length)return false;let [s,i,y]=historyStack.pop();show(s,i,false);if(el('panel'))el('panel').scrollTop=y;return true}
+function back(){if(!historyStack.length)return false;let [s,i,y]=historyStack.pop();show(s,i,false);if(el('panel'))el('panel').scrollTop=y;return true}
 function go(s,i=0){show(s,i,true)}
 function home(){historyStack=[];show('home',0,false)}
-function head(name){return '<header><button onclick="back()">Geri</button><b>'+name+'</b><button class="end" onclick="home()">Ana sayfa</button></header>'}
+function fullActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fullButton(){
+ const on=fullActive(),txt=on?'Tam ekrandan çık':'Tam ekran'
+ return `<button class="full" onclick="toggleFull()" aria-label="${txt}" title="${txt}" aria-pressed="${on}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on?'M3 9H9V3M15 3V9H21M3 15H9V21M15 21V15H21':'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15'}"/></svg><span>${txt}</span></button>`
+}
+function syncFull(){
+ const btn=document.querySelector('header .full')
+ if(btn){const focused=document.activeElement===btn;btn.outerHTML=fullButton();if(focused)document.querySelector('header .full').focus({preventScroll:true})}
+}
+let fullHintTimer
+async function toggleFull(){
+ const root=document.documentElement,hint=el('fullHint')
+ hint.hidden=true
+ try{
+ if(fullActive())await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+ else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+ syncFull()
+ }catch(error){
+ hint.textContent='Tam ekran açılamadı. Bağlantıyı doğrudan Chrome veya Edge’de açmayı dene.'
+ hint.hidden=false;clearTimeout(fullHintTimer);fullHintTimer=setTimeout(()=>hint.hidden=true,5500)
+ }
+}
+document.addEventListener('fullscreenchange',syncFull)
+document.addEventListener('webkitfullscreenchange',syncFull)
+function head(name){return '<header><button onclick="back()">Geri</button><b>'+name+'</b>'+fullButton()+'<button onclick="home()">Ana sayfa</button></header>'}
 function show(s,i,push){
 
 if(push)historyStack.push([screen,active,(el('panel')||{}).scrollTop||0])
 screen=s;active=i;app.className=s
-if(s==='home'){app.innerHTML=`<header><b>${icon} KEŞİF ATLASI</b><button aria-label="Menü" aria-controls="nav" aria-expanded="false" id="toggle" class="end" onclick="toggleNav()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button></header>
-<nav id="nav" hidden><button onclick="go('topics')">Kavramlar</button><button onclick="go('places')">Medeniyetler</button><button onclick="go('people')">Bilim insanları</button><button onclick="go('time')">Tarih şeridi</button><button onclick="go('refs',-1)">Kaynakça</button><button onclick="go('about')">Proje hakkında</button></nav>${instrument()}
+if(s==='home'){app.innerHTML=`<header><b>${icon} KEŞİF ATLASI</b>${fullButton()}</header>
+${instrument()}
 <main class="enter"><h1>Geometrinin<br><em>Tarihsel Gelişimi</em></h1><p>Bir kil tabletten modern matematiğe,<br>üç kavramın izinde 15 tarihsel durak.</p><button class="gold" onclick="go('topics')">Kavramları keşfet</button></main>
 <footer><button onclick="go('places')">Medeniyetler</button><button onclick="go('people')">Bilim insanları</button><button onclick="go('time')">Tarih şeridi</button><button onclick="go('about')">Proje hakkında</button></footer>`;return}
 if(s==='story'||s==='atlasView'){chapter(i);return}
@@ -185,7 +207,7 @@ function atlas(i){
 const scenes=[0,4,2,2,3,0,1,2,3,5,5,1,2,2,5]
 const details=['Kare bir tablet','Sunak ölçüleri','Pisagor geleneği','Elementler · I.47','Deniz Adası El Kitabı','Daire hesapları','Rhind Papirüsü','96 kenarlı çokgenler','355 / 113','π simgesi','İrrasyonellik','Rhind · Problem 50','Elementler · I.41','Metrika','Daireyi kareleme']
 function visit(n){if(screen==='atlasView'&&historyStack.length&&historyStack[historyStack.length-1][0]==='story')historyStack.pop();show('story',n,screen!=='atlasView'&&screen!=='story')}
-function pageNav(t,i,label,action){return `<header class="storyHead"><button onclick="back()">Geri</button><b>${t[0]}</b><button class="end switch" onclick="${action}">${label}</button><button onclick="home()">Ana sayfa</button></header>`}
+function pageNav(t,i,label,action){return `<header class="storyHead"><button onclick="back()">Geri</button><b>${t[0]}</b>${fullButton()}<button class="switch" onclick="${action}">${label}</button><button onclick="home()">Ana sayfa</button></header>`}
 function chapter(i){
  const r=stops[i],t=topics[r[0]],list=stops.filter(v=>v[0]===r[0]),j=list.indexOf(r),last=j===list.length-1
  const bar=`<footer class="rail"><button class="ed" onclick="${j?'visit('+(i-1)+')':'back()'}">${j?'Önceki':'Geri'}</button>${list.map((v,k)=>`<button class="year ${j===k?'here':''}" aria-pressed="${j===k}" onclick="visit(${stops.indexOf(v)})"><span>${v[2].replace('Yaklaşık ','').replace(' dolayları','').replace('yüzyıl','yy.')}</span><strong>${spot[stops.indexOf(v)]}</strong></button>`).join('')}<button class="ed" onclick="${last?'go(\'topics\')':'visit('+(i+1)+')'}">${last?'Kavramlar':'Sonraki'}</button></footer>`
